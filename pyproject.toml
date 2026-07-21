@@ -1,0 +1,26 @@
+[project]
+name = "gpu-mpi-search"
+version = "0.1.0"
+description = "A tiled CUDA kernel, an MPI-parallel scorer, and a BM25 + cross-encoder search engine over a toy corpus."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Mikita Daroshkin" }]
+dependencies = ["numpy>=1.21"]
+
+[project.optional-dependencies]
+rerank = ["torch>=2.0", "transformers>=4.30"]
+mpi = ["mpi4py>=3.1"]
+dev = ["pytest>=7.0", "ruff>=0.1"]
+
+[tool.setuptools]
+packages = ["search", "parallel"]
+
+[tool.pytest.ini_options]
+# Run tests from the repo root without an editable install.
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

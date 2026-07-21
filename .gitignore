@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtualenv
+.venv/
+venv/
+
+# CUDA build artifacts
+*.o
+*.ptx
+*.cubin
+cuda/tiled_matmul
+cuda/tiled_cosine
+
+# Model / HF caches
+.cache/
+hf_cache/
+
+# Test / tooling
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

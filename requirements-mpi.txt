@@ -1,0 +1,5 @@
+# Optional: distributed-memory scoring with MPI (parallel/mpi_score.py).
+# Requires a system MPI runtime (e.g. `apt-get install libopenmpi-dev openmpi-bin`
+# or `mpich`) to be present before installing mpi4py.
+#   pip install -r requirements-mpi.txt
+mpi4py>=3.1

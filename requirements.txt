@@ -1,0 +1,3 @@
+# Core runtime. The BM25 search engine itself is pure standard library;
+# NumPy is used only to generate the synthetic workload for the parallel demo.
+numpy>=1.21
