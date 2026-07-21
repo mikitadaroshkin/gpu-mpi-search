@@ -1,0 +1,7 @@
+Transformer self-attention
+The transformer architecture represents a sequence with self-attention, where every token attends
+to every other token through learned query, key, and value projections. Attention weights are the
+softmax of scaled dot products between queries and keys, and they mix the value vectors into a new
+representation. Stacking attention and feed-forward layers lets the model capture long-range
+dependencies without recurrence. Transformers are the backbone of modern language models and neural
+rerankers.

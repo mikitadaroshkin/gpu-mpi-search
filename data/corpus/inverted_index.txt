@@ -1,0 +1,6 @@
+Inverted index data structure
+An inverted index maps each term to a postings list of the documents that contain it, usually with
+term frequencies and positions. It is the core data structure that lets a search engine answer a
+query without scanning every document. Query evaluation intersects or merges the postings lists of
+the query terms and accumulates scores. Compression of postings and skip pointers keep the index
+small and traversal fast over billions of documents.

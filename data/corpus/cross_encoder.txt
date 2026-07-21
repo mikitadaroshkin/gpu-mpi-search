@@ -1,0 +1,8 @@
+Cross-encoder reranking
+A cross-encoder scores a query and a candidate document jointly by feeding the concatenated pair
+through a transformer and reading a single relevance score. Because the two texts attend to each
+other directly, a cross-encoder captures fine-grained interactions that a bag-of-words model or a
+dual-encoder misses. It is too expensive to run over an entire collection, so it is used as a second
+stage that reranks the top candidates from a cheap first-stage retriever such as BM25. This
+retrieve-then-rerank pipeline combines the recall of lexical search with the precision of a neural
+model.

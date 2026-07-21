@@ -1,0 +1,6 @@
+Cache blocking and loop tiling
+Cache blocking restructures nested loops so that a working set fits inside a fast cache level and is
+reused before it is evicted. By iterating over small blocks of a matrix rather than whole rows and
+columns, the same data is touched many times while it is still resident. This reduces slow main
+memory traffic and improves the ratio of computation to memory access. The technique is the CPU
+analogue of shared-memory tiling on a GPU and is essential for high-performance linear algebra.

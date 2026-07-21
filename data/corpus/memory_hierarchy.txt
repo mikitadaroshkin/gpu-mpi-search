@@ -1,0 +1,7 @@
+The memory hierarchy
+Modern computers arrange storage in a hierarchy from fast, small registers and caches down to large,
+slow main memory and disk. Each level trades capacity for latency and bandwidth, and performance
+depends on serving most accesses from the fast upper levels. Programs exhibit temporal and spatial
+locality, which caches exploit by keeping recently and nearby-used data close to the processor.
+Algorithms that respect the hierarchy, such as blocked and tiled kernels, run far faster than those
+that stream data from main memory.

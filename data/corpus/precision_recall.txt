@@ -1,0 +1,7 @@
+Precision, recall, and ranking metrics
+Precision is the fraction of retrieved items that are relevant, while recall is the fraction of
+relevant items that were retrieved. Ranking systems are often judged with cutoff metrics such as
+hit at k, which asks whether a relevant document appears in the top k results. Mean reciprocal rank
+rewards placing the first relevant result as high as possible by averaging the inverse of its rank.
+These offline metrics let engineers compare retrieval methods on labelled queries without a live user
+study.

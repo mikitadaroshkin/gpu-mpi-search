@@ -1,0 +1,7 @@
+IEEE 754 floating point
+The IEEE 754 standard represents real numbers with a sign, an exponent, and a fraction, trading exact
+precision for an enormous dynamic range. Because most values cannot be represented exactly, arithmetic
+introduces rounding error that can accumulate across long computations. Operations on numbers of very
+different magnitudes lose low-order bits, and subtracting nearly equal values causes catastrophic
+cancellation. Understanding these effects is essential when reducing values across many parallel ranks,
+where summation order changes the result.

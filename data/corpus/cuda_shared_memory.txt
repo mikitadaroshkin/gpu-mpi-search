@@ -1,0 +1,7 @@
+CUDA shared memory and tiling
+Shared memory is a small, fast, on-chip scratchpad that all threads in a CUDA block can read and
+write. A tiled kernel stages blocks of the input matrices from global memory into shared memory,
+synchronises the block with __syncthreads, and then reuses each loaded element across many threads.
+This tiling turns a memory-bound computation into one that reads global memory far fewer times,
+raising arithmetic intensity and effective throughput. Bank conflicts and occupancy are the main
+tuning concerns when sizing a tile.

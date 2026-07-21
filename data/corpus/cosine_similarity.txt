@@ -1,0 +1,6 @@
+Cosine similarity between vectors
+Cosine similarity measures the angle between two vectors and ignores their magnitudes, so it
+compares direction rather than length. It is computed as the dot product of the vectors divided by
+the product of their Euclidean norms, yielding a value between minus one and one. In information
+retrieval it scores how close a query vector is to a document vector in a term or embedding space.
+Normalising vectors to unit length reduces cosine similarity to a plain dot product.

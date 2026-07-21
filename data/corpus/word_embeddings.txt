@@ -1,0 +1,6 @@
+Distributed word embeddings
+Word embeddings map words to dense vectors so that words used in similar contexts land near each
+other in the vector space. Models learn these vectors from co-occurrence statistics over large text
+corpora, capturing semantic and syntactic regularities. Unlike sparse one-hot encodings, dense
+embeddings let a system measure similarity between words that never share a surface form. They are
+the foundation of semantic search, where meaning rather than exact keywords drives retrieval.

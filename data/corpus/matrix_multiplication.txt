@@ -1,0 +1,7 @@
+Dense matrix multiplication
+Multiplying two dense matrices computes every output element as the dot product of a row of the
+first matrix and a column of the second. A naive triple-nested loop performs many redundant memory
+accesses and is limited by memory bandwidth rather than arithmetic. Blocked or tiled algorithms
+raise arithmetic intensity by reusing each loaded value across a whole tile of outputs. Matrix
+multiplication underlies neural network layers, graph algorithms, and scientific simulation, which
+is why its optimisation receives so much attention.

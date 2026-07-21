@@ -1,0 +1,7 @@
+MPI collective communication
+The Message Passing Interface coordinates distributed-memory processes called ranks that
+communicate by sending explicit messages. Collective operations such as broadcast, scatter, gather,
+and all-reduce move data across every rank in a communicator in one coordinated call. Scatter
+partitions an array so each rank receives one shard, and gather collects the per-rank results back
+to the root. Well-implemented collectives use tree and ring algorithms so their cost grows only
+logarithmically with the number of ranks.

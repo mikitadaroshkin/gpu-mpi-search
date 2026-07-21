@@ -1,0 +1,7 @@
+Data and model parallelism
+Training large neural networks is distributed across accelerators with two complementary strategies.
+Data parallelism replicates the model on every device, feeds each a different slice of the batch, and
+averages the gradients with an all-reduce before the weight update. Model parallelism instead splits a
+single model across devices when it is too large to fit in one memory. Real systems combine both, and
+their efficiency hinges on overlapping communication with computation to hide the cost of exchanging
+gradients.

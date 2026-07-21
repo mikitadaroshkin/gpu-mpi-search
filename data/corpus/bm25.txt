@@ -1,0 +1,7 @@
+Okapi BM25 ranking function
+BM25 is a bag-of-words retrieval function that ranks documents by their relevance to a query.
+It scores each query term with a saturating term-frequency component and an inverse document
+frequency weight. The k1 parameter controls how quickly term frequency saturates, while b
+controls how strongly the score is normalised by document length against the average document
+length. BM25 consistently outperforms plain TF-IDF and remains a strong lexical baseline for
+search engines and first-stage retrieval.

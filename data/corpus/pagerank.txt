@@ -1,0 +1,7 @@
+PageRank link analysis
+PageRank scores the importance of a web page by the structure of the links that point to it, treating
+a link as a vote whose weight depends on the importance of the linking page. It is defined as the
+stationary distribution of a random surfer who follows links and occasionally jumps to a random page.
+The scores are computed by repeatedly multiplying a probability vector by the link matrix until it
+converges. PageRank was an early signal that helped rank web search results by authority rather than
+by keywords alone.

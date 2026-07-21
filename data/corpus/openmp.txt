@@ -1,0 +1,7 @@
+OpenMP shared-memory parallelism
+OpenMP adds parallelism to C, C++, and Fortran through compiler directives that spawn a team of
+threads sharing one address space. A parallel for directive splits loop iterations across threads,
+and reductions safely combine per-thread partial results. Because the threads share memory, the
+programmer must guard against data races with critical sections, atomics, or private variables.
+OpenMP targets multicore CPUs and complements distributed-memory models such as MPI in hybrid
+applications.

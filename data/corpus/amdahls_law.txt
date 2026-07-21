@@ -1,0 +1,6 @@
+Amdahl's law and parallel speedup
+Amdahl's law states that the speedup of a program from parallelisation is limited by the fraction of
+work that must run sequentially. If a fixed portion of the runtime cannot be parallelised, adding more
+processors yields diminishing returns and the speedup approaches a hard ceiling. The law explains why
+scaling to many cores requires shrinking the serial fraction, not just adding hardware. It is the
+counterpart to Gustafson's law, which considers problems that grow with the available processors.

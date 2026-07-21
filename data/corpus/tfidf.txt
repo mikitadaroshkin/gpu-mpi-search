@@ -1,0 +1,6 @@
+Term frequency inverse document frequency
+TF-IDF weights a term by how often it appears in a document and how rare it is across the whole
+collection. Term frequency rewards words that occur many times in a document, while inverse
+document frequency down-weights common words that appear in almost every document. The product
+gives high weight to terms that are frequent locally but rare globally. TF-IDF vectors are often
+compared with cosine similarity to score documents against a query.

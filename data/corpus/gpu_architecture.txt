@@ -1,0 +1,7 @@
+GPU SIMT execution model
+A graphics processing unit executes thousands of lightweight threads grouped into warps that run in
+lockstep under a single-instruction multiple-thread model. Threads are organised into blocks that
+share on-chip memory and are scheduled onto streaming multiprocessors. High throughput comes from
+keeping many warps resident so that memory latency is hidden by switching to ready warps. Divergent
+branches within a warp serialise, so data-parallel code that keeps threads on the same path runs
+fastest.

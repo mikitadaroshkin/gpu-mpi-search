@@ -1,0 +1,7 @@
+MapReduce distributed computation
+MapReduce is a programming model for processing large datasets across a cluster with two user
+functions: a map that emits key-value pairs and a reduce that aggregates the values for each key.
+The framework handles data partitioning, scheduling, shuffling records to reducers, and recovering
+from machine failures. It scales to thousands of nodes by moving computation to where the data lives
+and by restarting only the failed tasks. MapReduce popularised data-parallel batch processing and
+inspired systems such as Spark.

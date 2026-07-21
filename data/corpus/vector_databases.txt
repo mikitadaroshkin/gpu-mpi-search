@@ -1,0 +1,7 @@
+Vector databases and approximate nearest neighbour search
+A vector database stores high-dimensional embeddings and answers similarity queries by finding the
+nearest vectors to a query point. Exact nearest-neighbour search is too slow at scale, so these
+systems use approximate methods such as hierarchical navigable small-world graphs or inverted file
+indexes with product quantisation. They trade a small loss in recall for orders-of-magnitude faster
+queries. Vector databases power semantic search and retrieval-augmented generation over large
+document collections.

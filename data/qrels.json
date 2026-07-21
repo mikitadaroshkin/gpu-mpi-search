@@ -1,0 +1,19 @@
+{
+  "description": "Labelled queries for offline retrieval evaluation. Each query lists the doc_id(s) (corpus filename stems) judged relevant. Authored by hand against the toy corpus.",
+  "queries": [
+    {"qid": "q01", "query": "how does bm25 rank documents by relevance", "relevant": ["bm25"]},
+    {"qid": "q02", "query": "staging tiles in shared memory on the gpu", "relevant": ["cuda_shared_memory"]},
+    {"qid": "q03", "query": "collective communication between distributed processes", "relevant": ["mpi_collectives"]},
+    {"qid": "q04", "query": "measure the angle between two vectors", "relevant": ["cosine_similarity"]},
+    {"qid": "q05", "query": "rank web pages by the importance of incoming links", "relevant": ["pagerank"]},
+    {"qid": "q06", "query": "why does the serial fraction limit parallel speedup", "relevant": ["amdahls_law"]},
+    {"qid": "q07", "query": "reorder retrieved results with a neural relevance model", "relevant": ["cross_encoder"]},
+    {"qid": "q08", "query": "approximate nearest neighbour search over embeddings", "relevant": ["vector_databases"]},
+    {"qid": "q09", "query": "how tokens attend to each other in a transformer", "relevant": ["transformer_attention"]},
+    {"qid": "q10", "query": "reduce main memory traffic by reusing cached blocks", "relevant": ["cache_blocking", "memory_hierarchy"]},
+    {"qid": "q11", "query": "average gradients across devices in data parallel training", "relevant": ["distributed_training"]},
+    {"qid": "q12", "query": "prevent overflow when computing softmax probabilities", "relevant": ["numerical_stability"]},
+    {"qid": "q13", "query": "weight rare terms with inverse document frequency", "relevant": ["tfidf", "bm25"]},
+    {"qid": "q14", "query": "postings lists that map terms to documents", "relevant": ["inverted_index"]}
+  ]
+}

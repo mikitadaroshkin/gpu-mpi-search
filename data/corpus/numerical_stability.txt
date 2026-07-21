@@ -1,0 +1,7 @@
+Numerical stability of softmax
+The softmax function turns a vector of scores into a probability distribution by exponentiating and
+normalising, but the exponentials can overflow for large inputs. Subtracting the maximum score from
+every element before exponentiating leaves the result unchanged while keeping the exponentials in a
+safe range. This log-sum-exp trick is a standard numerical stability technique in attention and
+classification layers. Careless implementations that skip it produce infinities or not-a-number
+values on realistic inputs.
