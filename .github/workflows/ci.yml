@@ -1,0 +1,41 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt ruff
+
+      - name: Lint
+        run: ruff check search parallel tests
+
+      - name: Run tests
+        run: pytest -q
+
+      - name: Smoke-test the search engine
+        run: python -m search.cli "rank web pages by incoming links" -k 3
+
+      - name: Retrieval metrics (BM25)
+        run: python -m search.evaluate -k 5
+
+  cuda-compile:
+    runs-on: ubuntu-latest
+    container: nvidia/cuda:11.5.2-devel-ubuntu20.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile the tiled CUDA kernels (no GPU needed)
+        run: |
+          cd cuda
+          make verbose
