@@ -1,41 +1,40 @@
 # gpu-mpi-search
 
-**A tiled CUDA kernel, an MPI-parallel scorer, and a BM25 + cross-encoder search
-engine over a toy corpus** — the HPC and information-retrieval building blocks of a
+A tiled CUDA kernel, an MPI-parallel scorer, and a BM25 + cross-encoder search
+engine over a toy corpus - the HPC and information-retrieval building blocks of a
 search system, each implemented for real and small enough to read in one sitting.
 
 [![ci](https://github.com/mikitadaroshkin/gpu-mpi-search/actions/workflows/ci.yml/badge.svg)](https://github.com/mikitadaroshkin/gpu-mpi-search/actions/workflows/ci.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
 
-> Topics: cuda, mpi, hpc, information-retrieval, bm25, search-engine
 
 ## What this is
 
-A **reference implementation** from HPC / IR coursework, kept deliberately compact.
+A reference implementation from HPC / IR coursework, kept deliberately compact.
 It is three coherent pieces that together sketch how a search system is built and
 made to go fast:
 
-- **`search/`** — a from-scratch **Okapi BM25** engine over a small hand-written
-  corpus, with an optional **cross-encoder reranker**
+- `search/` - a from-scratch Okapi BM25 engine over a small hand-written
+  corpus, with an optional cross-encoder reranker
   (`cross-encoder/ms-marco-MiniLM-L-6-v2`) and real retrieval metrics
-  (hit@k, recall@k, MRR) on labelled queries. **This is the runnable star** — no
+  (hit@k, recall@k, MRR) on labelled queries. This is the part that runs end to end here: no
   GPU, no MPI, no API key required.
-- **`cuda/`** — two **shared-memory tiled CUDA kernels** (tiled matrix multiply and
+- `cuda/` - two shared-memory tiled CUDA kernels (tiled matrix multiply and
   tiled cosine similarity).
-- **`parallel/`** — the same BM25 scoring **data-parallelised** across processes,
+- `parallel/` - the same BM25 scoring data-parallelised across processes,
   with an `mpi4py` implementation and an always-runnable `multiprocessing` twin.
 
 Two honesty notes up front, because this repo is about systems that are easy to
 overclaim:
 
-- **CUDA compiles here; it does not run here.** The build machine has the CUDA
-  toolkit (`nvcc` 11.5) but **no NVIDIA GPU**. So the kernels are *compiled* — and
-  the compiler's own register/shared-memory report is shown as proof — but they are
-  **not benchmarked**. There are **no GPU timings in this repo**, invented or
+- CUDA compiles here; it does not run here. The build machine has the CUDA
+  toolkit (`nvcc` 11.5) but no NVIDIA GPU. So the kernels are *compiled* - and
+  the compiler's own register/shared-memory report is shown as proof - but they are
+  not benchmarked. There are no GPU timings in this repo, invented or
   otherwise. Running the kernels needs a CUDA GPU.
-- **MPI is documented, multiprocessing is measured.** The build machine has no MPI
-  runtime, so the reported parallel numbers come from the **`multiprocessing`**
+- MPI is documented, multiprocessing is measured. The build machine has no MPI
+  runtime, so the reported parallel numbers come from the `multiprocessing`
   backend. The `mpi4py` code is real and runnable wherever an MPI runtime is
   installed; both backends share the exact same scoring core.
 
@@ -52,17 +51,17 @@ flowchart LR
     RR --> K2["reordered top-k"]
 ```
 
-The HPC pieces — a GPU kernel that tiles work into shared memory, and a
+The HPC pieces - a GPU kernel that tiles work into shared memory, and a
 distributed scorer that shards the corpus across ranks:
 
 ```mermaid
 flowchart TB
-    subgraph GPU["cuda/ — shared-memory tiling (compiles; needs a GPU to run)"]
+    subgraph GPU["cuda/ - shared-memory tiling (compiles; needs a GPU to run)"]
         A["A, B in global memory"] --> T["stage TILE×TILE blocks<br/>into __shared__ memory"]
-        T --> S["__syncthreads → reuse tile<br/>across the block"]
+        T --> S["__syncthreads -> reuse tile<br/>across the block"]
         S --> O["C tile"]
     end
-    subgraph MPI["parallel/ — data-parallel BM25 scoring"]
+    subgraph MPI["parallel/ - data-parallel BM25 scoring"]
         BC["broadcast IDF table"] --> SC["scatter document shards"]
         SC --> W0["rank 0<br/>score shard"]
         SC --> W1["rank 1<br/>score shard"]
@@ -100,7 +99,7 @@ document to the top:
 
 ```
 BM25 only                          BM25 + cross-encoder rerank
-  5.943  precision_recall           3.730  cross_encoder      ← promoted to #1
+  5.943  precision_recall           3.730  cross_encoder      <- promoted to #1
   5.811  cross_encoder             -6.706  transformer_attention
   5.048  distributed_training      -7.965  precision_recall
   3.711  transformer_attention     -8.984  bm25
@@ -117,7 +116,7 @@ $ python -m search.evaluate -k 5              $ python -m search.evaluate -k 5 -
 ```
 
 BM25 already retrieves a relevant document in the top-5 for every query; the
-reranker's contribution is **precision at rank 1** (MRR 0.929 → 1.000) — it moves
+reranker's contribution is precision at rank 1 (MRR 0.929 -> 1.000) - it moves
 the right document to the very top on the queries where BM25 had it at rank 2.
 
 ### CUDA: `nvcc` compiles the tiled kernels
@@ -133,14 +132,14 @@ ptxas info : Used 32 registers, 3072 bytes smem, 388 bytes cmem[0]
 ```
 
 The shared-memory figures are exactly the tiles the source declares: `8192 =
-2·32·32·4` bytes for the two matmul tiles, `3072 = 3·256·4` bytes for the three
-cosine buffers. That is the compiler confirming the tiling is real — no GPU
+2,32,32,4` bytes for the two matmul tiles, `3072 = 3,256,4` bytes for the three
+cosine buffers. That is the compiler confirming the tiling is real - no GPU
 required to see it. (Running the kernels does need one.)
 
 ### Parallel: data-parallel BM25 scoring (multiprocessing)
 
 Scoring 60,000 synthetic documents against 60 queries, sharded across worker
-processes. **Best-of-8 wall time**, pinned to the 6 physical performance cores
+processes. Best-of-8 wall time, pinned to the 6 physical performance cores
 (`taskset -c 0,2,4,6,8,10`) to measure scaling without the reference laptop's
 hybrid-core / hyperthread-sibling noise. Every parallel run reproduces the serial
 ranking bit-for-bit (`correct` column).
@@ -158,8 +157,8 @@ $ taskset -c 0,2,4,6,8,10 python -m parallel.mp_score \
        6      1.84      2.31         10000      yes
 ```
 
-Speedup peaks at **2.5× on 4 workers** and then flattens: it is sub-linear by
-construction — the top-k merge is serial (Amdahl), and scoring is deliberately
+Speedup peaks at 2.5× on 4 workers and then flattens: it is sub-linear by
+construction - the top-k merge is serial (Amdahl), and scoring is deliberately
 plain-Python so the work is CPU-bound and *processes* (not threads) are what beat
 the GIL. Beyond 4 workers the six performance cores saturate and the serial
 fraction dominates. On the full hybrid CPU without pinning the curve is noisier;
@@ -198,11 +197,11 @@ docker run --rm gpu-mpi-search "rank web pages by incoming links"
 
 ## Design notes
 
-**BM25.** `search/bm25.py` implements Okapi BM25 from scratch on the standard
+BM25. `search/bm25.py` implements Okapi BM25 from scratch on the standard
 library. For query `Q` and document `D`:
 
 ```
-score(D, Q) = Σ_{t∈Q} IDF(t) · f(t,D)·(k1+1) / ( f(t,D) + k1·(1 − b + b·|D|/avgdl) )
+score(D, Q) = Σ_{t∈Q} IDF(t) , f(t,D),(k1+1) / ( f(t,D) + k1,(1 − b + b,|D|/avgdl) )
 IDF(t)      = ln( 1 + (N − df(t) + 0.5) / (df(t) + 0.5) )
 ```
 
@@ -211,29 +210,29 @@ document length is normalised against the corpus average. The "+1" IDF smoothing
 keeps weights non-negative. Ties break by corpus order, so rankings are fully
 deterministic.
 
-**Retrieve-then-rerank.** BM25 is a cheap lexical filter run over the whole corpus;
+Retrieve-then-rerank. BM25 is a cheap lexical filter run over the whole corpus;
 the cross-encoder is an expensive but precise model run only over BM25's top-N
 candidates. This is the standard two-stage pattern: lexical recall first, neural
 precision second. The reranker (`search/rerank.py`) imports torch/transformers
 lazily, so the retrieval core stays dependency-light.
 
-**Tiling and shared memory.** A naive matmul reads each input element from global
+Tiling and shared memory. A naive matmul reads each input element from global
 memory `O(N)` times and is bandwidth-bound. The tiled kernel stages `TILE×TILE`
-blocks into on-chip **shared memory** once, barriers the block with
-`__syncthreads()`, then reuses each loaded value across the tile — cutting global
+blocks into on-chip shared memory once, barriers the block with
+`__syncthreads()`, then reuses each loaded value across the tile - cutting global
 traffic by a factor of `TILE` and raising arithmetic intensity until the kernel is
 compute-bound. It is the GPU analogue of CPU cache blocking. Full walkthrough in
 [`cuda/README.md`](cuda/README.md).
 
-**MPI decomposition.** Scoring a query set over a large corpus is embarrassingly
+MPI decomposition. Scoring a query set over a large corpus is embarrassingly
 parallel over documents: broadcast the global IDF table, scatter document shards,
 score locally, gather and merge per-shard top-k. `parallel/mpi_score.py` expresses
 this with `comm.scatter` / `comm.gather`; `parallel/mp_score.py` is the same core
 under `multiprocessing`. A `(score, −doc_id)` heap key gives a single total order,
-so any shard count yields rankings identical to the serial reference — checked on
+so any shard count yields rankings identical to the serial reference - checked on
 every benchmark run and in `tests/test_parallel.py`.
 
-**What needs a GPU / an MPI runtime.** The CUDA kernels compile with `nvcc` alone
+What needs a GPU / an MPI runtime. The CUDA kernels compile with `nvcc` alone
 but need an NVIDIA GPU to execute (this repo shows the compile, never a run). The
 MPI path needs a system MPI runtime plus `mpi4py`; where that is absent, the
 `multiprocessing` backend gives a real parallel run instead.
@@ -246,9 +245,9 @@ cuda/        tiled matmul + tiled cosine kernels, Makefile, tiling write-up
 parallel/    shared scoring core, mpi4py + multiprocessing backends, benchmark
 data/        toy corpus (22 docs) + labelled queries (qrels.json)
 tests/       pytest: BM25 ranking, engine, metrics, parallel-equals-serial
-scripts/     build_cuda.sh — compile the kernels and print the ptxas report
+scripts/     build_cuda.sh - compile the kernels and print the ptxas report
 ```
 
 ## License
 
-[MIT](LICENSE) © 2026 Mikita Daroshkin
+[MIT](LICENSE) (c) 2026 Mikita Daroshkin
