@@ -23,7 +23,7 @@ class SearchResult:
 
 def _snippet(document: Document, width: int = 140) -> str:
     body = " ".join(document.body.split())
-    return body[:width] + ("…" if len(body) > width else "")
+    return body[:width] + ("..." if len(body) > width else "")
 
 
 class SearchEngine:

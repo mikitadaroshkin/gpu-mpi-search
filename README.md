@@ -132,7 +132,7 @@ ptxas info : Used 32 registers, 3072 bytes smem, 388 bytes cmem[0]
 ```
 
 The shared-memory figures are exactly the tiles the source declares: `8192 =
-2,32,32,4` bytes for the two matmul tiles, `3072 = 3,256,4` bytes for the three
+2*32*32*4` bytes for the two matmul tiles, `3072 = 3*256*4` bytes for the three
 cosine buffers. That is the compiler confirming the tiling is real - no GPU
 required to see it. (Running the kernels does need one.)
 
@@ -201,8 +201,8 @@ BM25. `search/bm25.py` implements Okapi BM25 from scratch on the standard
 library. For query `Q` and document `D`:
 
 ```
-score(D, Q) = Σ_{t∈Q} IDF(t) , f(t,D),(k1+1) / ( f(t,D) + k1,(1 − b + b,|D|/avgdl) )
-IDF(t)      = ln( 1 + (N − df(t) + 0.5) / (df(t) + 0.5) )
+score(D, Q) = Σ_{t∈Q} IDF(t) * f(t,D)*(k1+1) / ( f(t,D) + k1*(1 - b + b*|D|/avgdl) )
+IDF(t)      = ln( 1 + (N - df(t) + 0.5) / (df(t) + 0.5) )
 ```
 
 `k1` (=1.5) sets how fast term frequency saturates; `b` (=0.75) sets how strongly
