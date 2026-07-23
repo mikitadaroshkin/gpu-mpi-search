@@ -228,7 +228,7 @@ MPI decomposition. Scoring a query set over a large corpus is embarrassingly
 parallel over documents: broadcast the global IDF table, scatter document shards,
 score locally, gather and merge per-shard top-k. `parallel/mpi_score.py` expresses
 this with `comm.scatter` / `comm.gather`; `parallel/mp_score.py` is the same core
-under `multiprocessing`. A `(score, −doc_id)` heap key gives a single total order,
+under `multiprocessing`. A `(score, -doc_id)` heap key gives a single total order,
 so any shard count yields rankings identical to the serial reference - checked on
 every benchmark run and in `tests/test_parallel.py`.
 
