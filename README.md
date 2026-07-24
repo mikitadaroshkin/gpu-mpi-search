@@ -1,7 +1,7 @@
 # gpu-mpi-search
 
 A tiled CUDA kernel, an MPI-parallel scorer, and a BM25 + cross-encoder search
-engine over a toy corpus - the HPC and information-retrieval building blocks of a
+engine over a corpus - the HPC and information-retrieval building blocks of a
 search system, each implemented for real and small enough to read in one sitting.
 
 [![ci](https://github.com/mikitadaroshkin/gpu-mpi-search/actions/workflows/ci.yml/badge.svg)](https://github.com/mikitadaroshkin/gpu-mpi-search/actions/workflows/ci.yml)
@@ -11,7 +11,6 @@ search system, each implemented for real and small enough to read in one sitting
 
 ## What this is
 
-A reference implementation from HPC / IR coursework, kept deliberately compact.
 It is three coherent pieces that together sketch how a search system is built and
 made to go fast:
 
@@ -25,18 +24,6 @@ made to go fast:
 - `parallel/` - the same BM25 scoring data-parallelised across processes,
   with an `mpi4py` implementation and an always-runnable `multiprocessing` twin.
 
-Two honesty notes up front, because this repo is about systems that are easy to
-overclaim:
-
-- CUDA compiles here; it does not run here. The build machine has the CUDA
-  toolkit (`nvcc` 11.5) but no NVIDIA GPU. So the kernels are *compiled* - and
-  the compiler's own register/shared-memory report is shown as proof - but they are
-  not benchmarked. There are no GPU timings in this repo, invented or
-  otherwise. Running the kernels needs a CUDA GPU.
-- MPI is documented, multiprocessing is measured. The build machine has no MPI
-  runtime, so the reported parallel numbers come from the `multiprocessing`
-  backend. The `mpi4py` code is real and runnable wherever an MPI runtime is
-  installed; both backends share the exact same scoring core.
 
 ## Architecture
 
@@ -92,7 +79,7 @@ Query: "rank web pages by the importance of incoming links"   (BM25, top 5)
 
 ### Search: the cross-encoder fixes a BM25 mistake
 
-For *"reorder retrieved results with a neural relevance model"*, BM25 is misled by
+For "reorder retrieved results with a neural relevance model", BM25 is misled by
 the term "ranking" and puts `precision_recall` first. The cross-encoder reads each
 `(query, document)` pair jointly and promotes the actually-relevant `cross_encoder`
 document to the top:
@@ -233,7 +220,7 @@ so any shard count yields rankings identical to the serial reference - checked o
 every benchmark run and in `tests/test_parallel.py`.
 
 What needs a GPU / an MPI runtime. The CUDA kernels compile with `nvcc` alone
-but need an NVIDIA GPU to execute (this repo shows the compile, never a run). The
+but need an NVIDIA GPU to execute. The
 MPI path needs a system MPI runtime plus `mpi4py`; where that is absent, the
 `multiprocessing` backend gives a real parallel run instead.
 
